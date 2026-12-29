@@ -78,7 +78,17 @@ menu.onclick = () => setMenu(menu.ariaExpanded !== "true");
 $("#nav").onclick = () => setMenu(false);
 addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
 
-// For people whose browser has no email app set up
+// Computers often have no email app, so there the email buttons open a Gmail draft in a new tab.
+// Phones keep the plain email link, which opens their mail app.
+if (matchMedia("(hover: hover) and (pointer: fine)").matches) $$('a[href^="mailto:"]').forEach(a => {
+  const m = new URL(a.href), q = new URLSearchParams({ view: "cm", fs: 1, to: m.pathname });
+  if (m.searchParams.has("subject")) q.set("su", m.searchParams.get("subject"));
+  if (m.searchParams.has("body")) q.set("body", m.searchParams.get("body"));
+  a.href = "https://mail.google.com/mail/?" + q.toString().replaceAll("+", "%20");
+  a.target = "_blank"; a.rel = "noopener";
+});
+
+// For people who use another email service
 const copy = $("#copy");
 if (navigator.clipboard) {
   copy.hidden = false;
