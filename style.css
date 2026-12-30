@@ -77,6 +77,8 @@ nav a:hover{background:rgb(255 255 255/.18)}
 .about .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:2.5rem 4.5rem;align-items:center}
 .story{display:grid;gap:1.3rem;font-size:1.14rem}
 .sign{font-family:Note,cursive;font-size:1.5rem}
+.founder{margin:.5rem 0 0;max-width:26rem}
+.founder img{display:block;width:100%;height:auto;border-radius:1.2rem;margin-bottom:.8rem}
 .scene{--open:1;--w:min(23rem,70vw);--h:11.5rem;--d:12rem;perspective:75rem;height:33rem;display:grid;place-items:end center;padding-bottom:3rem}
 .box{position:relative;width:var(--w);height:var(--h);transform-style:preserve-3d;transform:rotateX(-20deg) rotateY(calc(-44deg + var(--open)*20deg));--side:color-mix(in oklab,var(--glow) 78%,#fff);--dark:color-mix(in oklab,var(--glow) 72%,#081230)}
 .box>*{position:absolute;margin:0}
